@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: my-app-ingress
+  namespace: default # Must be in the same namespace as your service
+spec:
+  entryPoints:
+    - web # Directs Traefik to listen on port 8000
+  routes:
+    - kind: Rule
+      match: Host(`myapp.localhost`) && (PathPrefix(`/users`) || PathPrefix(`/metrics`))
+      services:
+        - name: user-service # Must match your Kubernetes Service name exactly
+          port: 80                 # Must match the Service port exactly

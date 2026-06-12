@@ -1,0 +1,126 @@
+NAMESPACE         NAME                                                              READY   STATUS    RESTARTS         AGE
+cert-manager      pod/cert-manager-68756bcf6f-kz2wt                                 1/1     Running   56 (66s ago)     23d
+cert-manager      pod/cert-manager-cainjector-c664cf9b8-8ddtk                       1/1     Running   18 (7h28m ago)   23d
+cert-manager      pod/cert-manager-webhook-5749c6dc95-x5lmt                         1/1     Running   16 (7h29m ago)   23d
+default           pod/user-service-5b669bfc8d-2xldz                                 1/1     Running   0                7h4m
+default           pod/user-service-5b669bfc8d-9c64m                                 1/1     Running   0                7h4m
+kube-system       pod/coredns-7d764666f9-lqr2s                                      1/1     Running   11 (7h29m ago)   24d
+kube-system       pod/etcd-minikube                                                 1/1     Running   10 (7h29m ago)   24d
+kube-system       pod/kube-apiserver-minikube                                       1/1     Running   12 (7h29m ago)   24d
+kube-system       pod/kube-controller-manager-minikube                              1/1     Running   12 (7h29m ago)   24d
+kube-system       pod/kube-proxy-7qzpr                                              1/1     Running   10 (7h29m ago)   24d
+kube-system       pod/kube-scheduler-minikube                                       1/1     Running   11 (7h29m ago)   24d
+kube-system       pod/storage-provisioner                                           1/1     Running   30 (7h28m ago)   24d
+monitoring        pod/alertmanager-my-kube-prometheus-stack-alertmanager-0          2/2     Running   21 (7h29m ago)   24d
+monitoring        pod/loki-canary-s24xl                                             1/1     Running   6 (7h29m ago)    17d
+monitoring        pod/loki-chunks-cache-0                                           0/2     Pending   0                105m
+monitoring        pod/loki-gateway-6456569dd6-t4gzj                                 1/1     Running   17 (7h28m ago)   17d
+monitoring        pod/loki-results-cache-0                                          2/2     Running   16 (7h29m ago)   17d
+monitoring        pod/my-kube-prometheus-stack-grafana-65477b699f-xsskk             3/3     Running   30 (7h29m ago)   24d
+monitoring        pod/my-kube-prometheus-stack-kube-state-metrics-594f857f5-mhvj2   1/1     Running   26 (7h28m ago)   24d
+monitoring        pod/my-kube-prometheus-stack-operator-6c55dd99d8-fhdbh            1/1     Running   32 (7h28m ago)   24d
+monitoring        pod/my-kube-prometheus-stack-prometheus-node-exporter-cksrn       1/1     Running   17 (7h29m ago)   24d
+monitoring        pod/opentelemetry-collector-84c75775fc-rtwcg                      1/1     Running   14 (7h29m ago)   17d
+monitoring        pod/prometheus-my-kube-prometheus-stack-prometheus-0              2/2     Running   24 (7h29m ago)   24d
+observability     pod/jaeger-operator-b44465548-qc68h                               1/1     Running   8 (7h29m ago)    23d
+observability     pod/my-jaeger-7b797bcb87-7mhj9                                    1/1     Running   12 (7h29m ago)   23d
+rabbitmq-system   pod/my-rabbitmq-server-0                                          1/1     Running   1 (7h29m ago)    25h
+rabbitmq-system   pod/rabbitmq-cluster-operator-757bb9458b-z9sg9                    1/1     Running   3 (7h28m ago)    25h
+redis             pod/redis-client                                                  0/1     Error     0                4d1h
+redis             pod/redis-ha-node-0                                               2/2     Running   16 (7h29m ago)   4d1h
+redis             pod/redis-ha-node-1                                               2/2     Running   14 (7h29m ago)   4d1h
+redis             pod/redis-ha-node-2                                               2/2     Running   16 (7h29m ago)   4d1h
+traefik           pod/traefik-6f9cf8c54d-rgcmp                                      1/1     Running   0                166m
+
+NAMESPACE         NAME                                                        TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                                                              AGE
+cert-manager      service/cert-manager                                        ClusterIP      10.99.86.20      <none>        9402/TCP                                                             23d
+cert-manager      service/cert-manager-cainjector                             ClusterIP      10.102.74.71     <none>        9402/TCP                                                             23d
+cert-manager      service/cert-manager-webhook                                ClusterIP      10.103.215.87    <none>        443/TCP,9402/TCP                                                     23d
+default           service/kubernetes                                          ClusterIP      10.96.0.1        <none>        443/TCP                                                              24d
+default           service/user-service                                        ClusterIP      10.104.111.185   <none>        80/TCP                                                               24d
+kube-system       service/kube-dns                                            ClusterIP      10.96.0.10       <none>        53/UDP,53/TCP,9153/TCP                                               24d
+kube-system       service/my-kube-prometheus-stack-coredns                    ClusterIP      None             <none>        9153/TCP                                                             24d
+kube-system       service/my-kube-prometheus-stack-kube-controller-manager    ClusterIP      None             <none>        10257/TCP                                                            24d
+kube-system       service/my-kube-prometheus-stack-kube-etcd                  ClusterIP      None             <none>        2381/TCP                                                             24d
+kube-system       service/my-kube-prometheus-stack-kube-proxy                 ClusterIP      None             <none>        10249/TCP                                                            24d
+kube-system       service/my-kube-prometheus-stack-kube-scheduler             ClusterIP      None             <none>        10259/TCP                                                            24d
+kube-system       service/my-kube-prometheus-stack-kubelet                    ClusterIP      None             <none>        10250/TCP,4194/TCP,10255/TCP                                         24d
+monitoring        service/alertmanager-operated                               ClusterIP      None             <none>        9093/TCP,9094/TCP,9094/UDP                                           24d
+monitoring        service/loki-canary                                         ClusterIP      10.98.31.206     <none>        3500/TCP                                                             17d
+monitoring        service/loki-chunks-cache                                   ClusterIP      None             <none>        11211/TCP,9150/TCP                                                   17d
+monitoring        service/loki-gateway                                        ClusterIP      10.107.233.150   <none>        80/TCP                                                               17d
+monitoring        service/loki-memberlist                                     ClusterIP      None             <none>        7946/TCP                                                             17d
+monitoring        service/loki-results-cache                                  ClusterIP      None             <none>        11211/TCP,9150/TCP                                                   17d
+monitoring        service/my-kube-prometheus-stack-alertmanager               ClusterIP      10.104.182.36    <none>        9093/TCP,8080/TCP                                                    24d
+monitoring        service/my-kube-prometheus-stack-grafana                    ClusterIP      10.100.20.247    <none>        80/TCP                                                               24d
+monitoring        service/my-kube-prometheus-stack-kube-state-metrics         ClusterIP      10.105.107.53    <none>        8080/TCP                                                             24d
+monitoring        service/my-kube-prometheus-stack-operator                   ClusterIP      10.99.189.116    <none>        443/TCP                                                              24d
+monitoring        service/my-kube-prometheus-stack-prometheus                 ClusterIP      10.106.116.193   <none>        9090/TCP,8080/TCP                                                    24d
+monitoring        service/my-kube-prometheus-stack-prometheus-node-exporter   ClusterIP      10.98.27.58      <none>        9100/TCP                                                             24d
+monitoring        service/opentelemetry-collector                             ClusterIP      10.102.199.83    <none>        6831/UDP,14250/TCP,14268/TCP,4317/TCP,4318/TCP,9411/TCP              17d
+monitoring        service/prometheus-operated                                 ClusterIP      None             <none>        9090/TCP                                                             24d
+observability     service/jaeger-operator-metrics                             ClusterIP      10.109.228.155   <none>        8383/TCP                                                             23d
+observability     service/jaeger-operator-webhook-service                     ClusterIP      10.104.198.20    <none>        443/TCP                                                              23d
+observability     service/my-jaeger-agent                                     ClusterIP      None             <none>        5775/UDP,5778/TCP,6831/UDP,6832/UDP,14271/TCP                        23d
+observability     service/my-jaeger-collector                                 ClusterIP      10.107.177.24    <none>        9411/TCP,14250/TCP,14267/TCP,14268/TCP,14269/TCP,4317/TCP,4318/TCP   23d
+observability     service/my-jaeger-collector-headless                        ClusterIP      None             <none>        9411/TCP,14250/TCP,14267/TCP,14268/TCP,14269/TCP,4317/TCP,4318/TCP   23d
+observability     service/my-jaeger-query                                     ClusterIP      10.100.249.212   <none>        16686/TCP,16685/TCP,16687/TCP                                        23d
+rabbitmq-system   service/my-rabbitmq                                         ClusterIP      10.96.69.248     <none>        5672/TCP,15672/TCP,15692/TCP                                         25h
+rabbitmq-system   service/my-rabbitmq-nodes                                   ClusterIP      None             <none>        4369/TCP,25672/TCP                                                   25h
+rabbitmq-system   service/rabbitmq-cluster-operator-metrics-service           ClusterIP      10.101.182.133   <none>        8080/TCP                                                             25h
+redis             service/redis-ha                                            ClusterIP      10.105.3.22      <none>        6379/TCP,26379/TCP                                                   4d1h
+redis             service/redis-ha-headless                                   ClusterIP      None             <none>        6379/TCP,26379/TCP                                                   4d1h
+traefik           service/traefik                                             LoadBalancer   10.99.13.220     127.0.0.1     80:30989/TCP,443:31571/TCP                                           6h42m
+
+NAMESPACE     NAME                                                               DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kube-system   daemonset.apps/kube-proxy                                          1         1         1       1            1           kubernetes.io/os=linux   24d
+monitoring    daemonset.apps/loki-canary                                         1         1         1       1            1           <none>                   17d
+monitoring    daemonset.apps/my-kube-prometheus-stack-prometheus-node-exporter   1         1         1       1            1           kubernetes.io/os=linux   24d
+
+NAMESPACE         NAME                                                          READY   UP-TO-DATE   AVAILABLE   AGE
+cert-manager      deployment.apps/cert-manager                                  1/1     1            1           23d
+cert-manager      deployment.apps/cert-manager-cainjector                       1/1     1            1           23d
+cert-manager      deployment.apps/cert-manager-webhook                          1/1     1            1           23d
+default           deployment.apps/user-service                                  2/2     2            2           23d
+kube-system       deployment.apps/coredns                                       1/1     1            1           24d
+monitoring        deployment.apps/loki-gateway                                  1/1     1            1           17d
+monitoring        deployment.apps/my-kube-prometheus-stack-grafana              1/1     1            1           24d
+monitoring        deployment.apps/my-kube-prometheus-stack-kube-state-metrics   1/1     1            1           24d
+monitoring        deployment.apps/my-kube-prometheus-stack-operator             1/1     1            1           24d
+monitoring        deployment.apps/opentelemetry-collector                       1/1     1            1           17d
+observability     deployment.apps/jaeger-operator                               1/1     1            1           23d
+observability     deployment.apps/my-jaeger                                     1/1     1            1           23d
+rabbitmq-system   deployment.apps/rabbitmq-cluster-operator                     1/1     1            1           25h
+traefik           deployment.apps/traefik                                       1/1     1            1           6h42m
+
+NAMESPACE         NAME                                                                    DESIRED   CURRENT   READY   AGE
+cert-manager      replicaset.apps/cert-manager-68756bcf6f                                 1         1         1       23d
+cert-manager      replicaset.apps/cert-manager-cainjector-c664cf9b8                       1         1         1       23d
+cert-manager      replicaset.apps/cert-manager-webhook-5749c6dc95                         1         1         1       23d
+default           replicaset.apps/user-service-56659cf587                                 0         0         0       3d22h
+default           replicaset.apps/user-service-5b669bfc8d                                 2         2         2       7h4m
+default           replicaset.apps/user-service-5b85c9c458                                 0         0         0       3d23h
+default           replicaset.apps/user-service-5d96cbdccb                                 0         0         0       7h9m
+default           replicaset.apps/user-service-746b6d9c74                                 0         0         0       2d
+default           replicaset.apps/user-service-789f8bdf97                                 0         0         0       24h
+default           replicaset.apps/user-service-bd7969f7b                                  0         0         0       3d23h
+default           replicaset.apps/user-service-c97fdb477                                  0         0         0       22d
+kube-system       replicaset.apps/coredns-7d764666f9                                      1         1         1       24d
+monitoring        replicaset.apps/loki-gateway-6456569dd6                                 1         1         1       17d
+monitoring        replicaset.apps/my-kube-prometheus-stack-grafana-65477b699f             1         1         1       24d
+monitoring        replicaset.apps/my-kube-prometheus-stack-kube-state-metrics-594f857f5   1         1         1       24d
+monitoring        replicaset.apps/my-kube-prometheus-stack-operator-6c55dd99d8            1         1         1       24d
+monitoring        replicaset.apps/opentelemetry-collector-84c75775fc                      1         1         1       17d
+observability     replicaset.apps/jaeger-operator-b44465548                               1         1         1       23d
+observability     replicaset.apps/my-jaeger-7b797bcb87                                    1         1         1       23d
+rabbitmq-system   replicaset.apps/rabbitmq-cluster-operator-757bb9458b                    1         1         1       25h
+traefik           replicaset.apps/traefik-6f9cf8c54d                                      1         1         1       168m
+traefik           replicaset.apps/traefik-7d49dbf77f                                      0         0         0       6h42m
+
+NAMESPACE         NAME                                                                  READY   AGE
+monitoring        statefulset.apps/alertmanager-my-kube-prometheus-stack-alertmanager   1/1     24d
+monitoring        statefulset.apps/loki-chunks-cache                                    0/1     17d
+monitoring        statefulset.apps/loki-results-cache                                   1/1     17d
+monitoring        statefulset.apps/prometheus-my-kube-prometheus-stack-prometheus       1/1     24d
+rabbitmq-system   statefulset.apps/my-rabbitmq-server                                   1/1     25h
+redis             statefulset.apps/redis-ha-node                                        3/3     4d1h

@@ -1,0 +1,56 @@
+# opentelemetry-collector-values.yaml
+mode: deployment
+
+# Optional: if you want to control replica count
+replicaCount: 1
+
+image:
+  repository: otel/opentelemetry-collector-k8s
+  tag: latest
+
+config:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  processors:
+    memory_limiter:
+      check_interval: 5s
+      limit_percentage: 80
+      spike_limit_percentage: 25
+    batch:
+      timeout: 1s
+      send_batch_size: 1024
+    # Optional: add Kubernetes metadata to spans/logs
+    k8sattributes:
+      extract:
+        metadata:
+          - k8s.namespace.name
+          - k8s.pod.name
+          - k8s.deployment.name
+      passthrough: false
+
+  exporters:
+    # Send traces to your existing Jaeger collector (OTLP port)
+    otlp/jaeger:
+      endpoint: my-jaeger-collector.observability:4317
+      tls:
+        insecure: true
+    # Send logs to Loki via OTLP HTTP
+    otlphttp/loki:
+      endpoint: http://loki.monitoring:3100/otlp
+
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, batch, k8sattributes]
+        exporters: [otlp/jaeger]
+      logs:
+        receivers: [otlp]
+        processors: [memory_limiter, batch, k8sattributes]
+        exporters: [otlphttp/loki]

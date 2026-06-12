@@ -1,0 +1,95 @@
+NAMESPACE       NAME                                                              READY   STATUS      RESTARTS      AGE
+cert-manager    pod/cert-manager-68756bcf6f-kz2wt                                 1/1     Running     4 (18h ago)   22h
+cert-manager    pod/cert-manager-cainjector-c664cf9b8-8ddtk                       1/1     Running     2 (55m ago)   22h
+cert-manager    pod/cert-manager-webhook-5749c6dc95-x5lmt                         1/1     Running     1 (56m ago)   22h
+default         pod/user-service-c97fdb477-47mfw                                  1/1     Running     0             39m
+default         pod/user-service-c97fdb477-h6p88                                  1/1     Running     0             39m
+ingress-nginx   pod/ingress-nginx-admission-create-qrkrk                          0/1     Completed   0             45h
+ingress-nginx   pod/ingress-nginx-admission-patch-jz4w4                           0/1     Completed   1             45h
+ingress-nginx   pod/ingress-nginx-controller-596f8778bc-qvjb7                     1/1     Running     3 (56m ago)   45h
+kube-system     pod/coredns-7d764666f9-lqr2s                                      1/1     Running     3 (56m ago)   46h
+kube-system     pod/etcd-minikube                                                 1/1     Running     3 (56m ago)   46h
+kube-system     pod/kube-apiserver-minikube                                       1/1     Running     3 (56m ago)   46h
+kube-system     pod/kube-controller-manager-minikube                              1/1     Running     3 (56m ago)   46h
+kube-system     pod/kube-proxy-7qzpr                                              1/1     Running     3 (56m ago)   46h
+kube-system     pod/kube-scheduler-minikube                                       1/1     Running     3 (18h ago)   46h
+kube-system     pod/storage-provisioner                                           1/1     Running     7 (55m ago)   46h
+monitoring      pod/alertmanager-my-kube-prometheus-stack-alertmanager-0          2/2     Running     6 (56m ago)   45h
+monitoring      pod/my-kube-prometheus-stack-grafana-65477b699f-xsskk             3/3     Running     9 (56m ago)   45h
+monitoring      pod/my-kube-prometheus-stack-kube-state-metrics-594f857f5-mhvj2   1/1     Running     5 (56m ago)   45h
+monitoring      pod/my-kube-prometheus-stack-operator-6c55dd99d8-fhdbh            1/1     Running     6 (55m ago)   45h
+monitoring      pod/my-kube-prometheus-stack-prometheus-node-exporter-cksrn       1/1     Running     3 (56m ago)   45h
+monitoring      pod/prometheus-my-kube-prometheus-stack-prometheus-0              2/2     Running     6 (56m ago)   45h
+observability   pod/jaeger-operator-b44465548-qc68h                               1/1     Running     1 (18h ago)   21h
+observability   pod/my-jaeger-7b797bcb87-7mhj9                                    1/1     Running     1 (18h ago)   21h
+
+NAMESPACE       NAME                                                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                                              AGE
+cert-manager    service/cert-manager                                        ClusterIP   10.99.86.20      <none>        9402/TCP                                                             22h
+cert-manager    service/cert-manager-cainjector                             ClusterIP   10.102.74.71     <none>        9402/TCP                                                             22h
+cert-manager    service/cert-manager-webhook                                ClusterIP   10.103.215.87    <none>        443/TCP,9402/TCP                                                     22h
+default         service/kubernetes                                          ClusterIP   10.96.0.1        <none>        443/TCP                                                              46h
+default         service/user-service                                        ClusterIP   10.104.111.185   <none>        80/TCP                                                               45h
+ingress-nginx   service/ingress-nginx-controller                            NodePort    10.107.129.182   <none>        80:32158/TCP,443:31985/TCP                                           45h
+ingress-nginx   service/ingress-nginx-controller-admission                  ClusterIP   10.96.221.132    <none>        443/TCP                                                              45h
+kube-system     service/kube-dns                                            ClusterIP   10.96.0.10       <none>        53/UDP,53/TCP,9153/TCP                                               46h
+kube-system     service/my-kube-prometheus-stack-coredns                    ClusterIP   None             <none>        9153/TCP                                                             45h
+kube-system     service/my-kube-prometheus-stack-kube-controller-manager    ClusterIP   None             <none>        10257/TCP                                                            45h
+kube-system     service/my-kube-prometheus-stack-kube-etcd                  ClusterIP   None             <none>        2381/TCP                                                             45h
+kube-system     service/my-kube-prometheus-stack-kube-proxy                 ClusterIP   None             <none>        10249/TCP                                                            45h
+kube-system     service/my-kube-prometheus-stack-kube-scheduler             ClusterIP   None             <none>        10259/TCP                                                            45h
+kube-system     service/my-kube-prometheus-stack-kubelet                    ClusterIP   None             <none>        10250/TCP,4194/TCP,10255/TCP                                         45h
+monitoring      service/alertmanager-operated                               ClusterIP   None             <none>        9093/TCP,9094/TCP,9094/UDP                                           45h
+monitoring      service/my-kube-prometheus-stack-alertmanager               ClusterIP   10.104.182.36    <none>        9093/TCP,8080/TCP                                                    45h
+monitoring      service/my-kube-prometheus-stack-grafana                    ClusterIP   10.100.20.247    <none>        80/TCP                                                               45h
+monitoring      service/my-kube-prometheus-stack-kube-state-metrics         ClusterIP   10.105.107.53    <none>        8080/TCP                                                             45h
+monitoring      service/my-kube-prometheus-stack-operator                   ClusterIP   10.99.189.116    <none>        443/TCP                                                              45h
+monitoring      service/my-kube-prometheus-stack-prometheus                 ClusterIP   10.106.116.193   <none>        9090/TCP,8080/TCP                                                    45h
+monitoring      service/my-kube-prometheus-stack-prometheus-node-exporter   ClusterIP   10.98.27.58      <none>        9100/TCP                                                             45h
+monitoring      service/prometheus-operated                                 ClusterIP   None             <none>        9090/TCP                                                             45h
+observability   service/jaeger-operator-metrics                             ClusterIP   10.109.228.155   <none>        8383/TCP                                                             21h
+observability   service/jaeger-operator-webhook-service                     ClusterIP   10.104.198.20    <none>        443/TCP                                                              21h
+observability   service/my-jaeger-agent                                     ClusterIP   None             <none>        5775/UDP,5778/TCP,6831/UDP,6832/UDP,14271/TCP                        21h
+observability   service/my-jaeger-collector                                 ClusterIP   10.107.177.24    <none>        9411/TCP,14250/TCP,14267/TCP,14268/TCP,14269/TCP,4317/TCP,4318/TCP   21h
+observability   service/my-jaeger-collector-headless                        ClusterIP   None             <none>        9411/TCP,14250/TCP,14267/TCP,14268/TCP,14269/TCP,4317/TCP,4318/TCP   21h
+observability   service/my-jaeger-query                                     ClusterIP   10.100.249.212   <none>        16686/TCP,16685/TCP,16687/TCP                                        21h
+
+NAMESPACE     NAME                                                               DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kube-system   daemonset.apps/kube-proxy                                          1         1         1       1            1           kubernetes.io/os=linux   46h
+monitoring    daemonset.apps/my-kube-prometheus-stack-prometheus-node-exporter   1         1         1       1            1           kubernetes.io/os=linux   45h
+
+NAMESPACE       NAME                                                          READY   UP-TO-DATE   AVAILABLE   AGE
+cert-manager    deployment.apps/cert-manager                                  1/1     1            1           22h
+cert-manager    deployment.apps/cert-manager-cainjector                       1/1     1            1           22h
+cert-manager    deployment.apps/cert-manager-webhook                          1/1     1            1           22h
+default         deployment.apps/user-service                                  2/2     2            2           22h
+ingress-nginx   deployment.apps/ingress-nginx-controller                      1/1     1            1           45h
+kube-system     deployment.apps/coredns                                       1/1     1            1           46h
+monitoring      deployment.apps/my-kube-prometheus-stack-grafana              1/1     1            1           45h
+monitoring      deployment.apps/my-kube-prometheus-stack-kube-state-metrics   1/1     1            1           45h
+monitoring      deployment.apps/my-kube-prometheus-stack-operator             1/1     1            1           45h
+observability   deployment.apps/jaeger-operator                               1/1     1            1           21h
+observability   deployment.apps/my-jaeger                                     1/1     1            1           21h
+
+NAMESPACE       NAME                                                                    DESIRED   CURRENT   READY   AGE
+cert-manager    replicaset.apps/cert-manager-68756bcf6f                                 1         1         1       22h
+cert-manager    replicaset.apps/cert-manager-cainjector-c664cf9b8                       1         1         1       22h
+cert-manager    replicaset.apps/cert-manager-webhook-5749c6dc95                         1         1         1       22h
+default         replicaset.apps/user-service-5858cc8645                                 0         0         0       22h
+default         replicaset.apps/user-service-74485f4c7b                                 0         0         0       22h
+default         replicaset.apps/user-service-c97fdb477                                  2         2         2       39m
+default         replicaset.apps/user-service-dccb95fdb                                  0         0         0       42m
+ingress-nginx   replicaset.apps/ingress-nginx-controller-596f8778bc                     1         1         1       45h
+kube-system     replicaset.apps/coredns-7d764666f9                                      1         1         1       46h
+monitoring      replicaset.apps/my-kube-prometheus-stack-grafana-65477b699f             1         1         1       45h
+monitoring      replicaset.apps/my-kube-prometheus-stack-kube-state-metrics-594f857f5   1         1         1       45h
+monitoring      replicaset.apps/my-kube-prometheus-stack-operator-6c55dd99d8            1         1         1       45h
+observability   replicaset.apps/jaeger-operator-b44465548                               1         1         1       21h
+observability   replicaset.apps/my-jaeger-7b797bcb87                                    1         1         1       21h
+
+NAMESPACE    NAME                                                                  READY   AGE
+monitoring   statefulset.apps/alertmanager-my-kube-prometheus-stack-alertmanager   1/1     45h
+monitoring   statefulset.apps/prometheus-my-kube-prometheus-stack-prometheus       1/1     45h
+
+NAMESPACE       NAME                                       STATUS     COMPLETIONS   DURATION   AGE
+ingress-nginx   job.batch/ingress-nginx-admission-create   Complete   1/1           10s        45h
+ingress-nginx   job.batch/ingress-nginx-admission-patch    Complete   1/1           11s        45h
